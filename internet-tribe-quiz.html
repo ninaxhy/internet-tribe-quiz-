@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internet Tribe Alignment Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#e8e4de;font-family:'Space Mono',monospace;min-height:100vh;overflow-x:hidden}
+.noise{position:fixed;top:0;left:0;width:100%;height:100%;opacity:0.03;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");z-index:9999}
+.container{max-width:620px;margin:0 auto;padding:3rem 1.5rem}
+.header{text-align:center;margin-bottom:3rem}
+.header h1{font-family:'Instrument Serif',serif;font-size:2.8rem;font-weight:400;color:#fff;line-height:1.1;margin-bottom:0.5rem}
+.header p{font-size:0.7rem;color:#666;letter-spacing:0.15em;text-transform:uppercase}
+.progress-bar{width:100%;height:2px;background:#1a1a1a;margin-bottom:2.5rem;border-radius:1px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#534AB7,#D85A30);transition:width 0.4s ease}
+.question-card{margin-bottom:1.5rem;opacity:0;transform:translateY(16px);animation:fadeUp 0.4s ease forwards}
+.question-card:nth-child(1){animation-delay:0.05s}
+.question-card:nth-child(2){animation-delay:0.1s}
+.question-card:nth-child(3){animation-delay:0.15s}
+.question-card:nth-child(4){animation-delay:0.2s}
+.question-card:nth-child(5){animation-delay:0.25s}
+.question-card:nth-child(6){animation-delay:0.3s}
+.question-card:nth-child(7){animation-delay:0.35s}
+.question-card:nth-child(8){animation-delay:0.4s}
+.question-card:nth-child(9){animation-delay:0.45s}
+.question-card:nth-child(10){animation-delay:0.5s}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+.q-number{font-size:0.65rem;color:#444;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.6rem}
+.q-text{font-family:'Instrument Serif',serif;font-size:1.35rem;font-weight:400;color:#fff;margin-bottom:1rem;line-height:1.3}
+.options{display:flex;flex-direction:column;gap:6px}
+.opt-btn{text-align:left;padding:12px 16px;font-size:0.78rem;font-family:'Space Mono',monospace;cursor:pointer;background:transparent;border:1px solid #1f1f1f;border-radius:6px;color:#888;transition:all 0.2s;line-height:1.4}
+.opt-btn:hover{border-color:#333;color:#ccc;background:#111}
+.opt-btn.selected{border-color:#534AB7;color:#CeCBF6;background:rgba(83,74,183,0.1)}
+.submit-btn{width:100%;padding:16px;font-size:0.85rem;font-family:'Space Mono',monospace;font-weight:700;cursor:pointer;background:#fff;border:none;border-radius:6px;color:#0a0a0a;margin-top:1.5rem;transition:all 0.2s;letter-spacing:0.05em}
+.submit-btn:hover{background:#e8e4de;transform:translateY(-1px)}
+.submit-btn:disabled{opacity:0.15;cursor:not-allowed;transform:none}
+.results-section{display:none}
+.verdict-box{border:1px solid #1f1f1f;border-radius:8px;padding:2rem;margin-bottom:2rem;text-align:center}
+.verdict-primary{font-family:'Instrument Serif',serif;font-size:2rem;color:#fff;margin-bottom:0.3rem}
+.verdict-secondary{font-size:0.75rem;color:#666;margin-bottom:1.2rem;letter-spacing:0.1em}
+.verdict-desc{font-size:0.8rem;color:#888;line-height:1.7;max-width:480px;margin:0 auto}
+.bar-group{margin-bottom:1.5rem}
+.bar-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.bar-name{font-size:0.75rem;color:#aaa;font-weight:700;letter-spacing:0.08em}
+.bar-pct{font-size:0.7rem;color:#555}
+.bar-track{height:6px;background:#141414;border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;width:0%;transition:width 0.8s cubic-bezier(0.16,1,0.3,1)}
+.bar-desc{font-size:0.7rem;color:#444;margin-top:6px;line-height:1.5}
+.retake-btn{width:100%;padding:14px;font-size:0.78rem;font-family:'Space Mono',monospace;cursor:pointer;background:transparent;border:1px solid #1f1f1f;border-radius:6px;color:#666;margin-top:2rem;transition:all 0.2s}
+.retake-btn:hover{border-color:#333;color:#aaa}
+.share-row{display:flex;gap:8px;margin-top:1rem}
+.share-btn{flex:1;padding:12px;font-size:0.72rem;font-family:'Space Mono',monospace;cursor:pointer;background:#111;border:1px solid #1f1f1f;border-radius:6px;color:#888;transition:all 0.2s}
+.share-btn:hover{border-color:#333;color:#ccc}
+.footer{text-align:center;margin-top:3rem;font-size:0.6rem;color:#333;letter-spacing:0.15em;text-transform:uppercase}
+.hidden{display:none}
+@media(max-width:500px){
+.header h1{font-size:2rem}
+.q-text{font-size:1.15rem}
+.container{padding:2rem 1rem}
+}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="container">
+<div class="header">
+<h1>Which internet tribe are you?</h1>
+<p>10 questions &middot; 4 tribes &middot; 1 diagnosis</p>
+</div>
+
+<div id="quiz-section">
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+<div class="question-card" data-q="0">
+<p class="q-number">01</p>
+<p class="q-text">It's Saturday night. You're most likely...</p>
+<div class="options">
+<button class="opt-btn" data-scores='{"tpot":1,"gray":3,"eacc":2,"postrat":1}' onclick="pick(this)">Building a tool nobody asked for</button>
+<button class="opt-btn" data-scores='{"tpot":3,"gray":1,"eacc":1,"postrat":2}' onclick="pick(this)">Posting your inner monologue online</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":3,"postrat":1}' onclick="pick(this)">Arguing about compute scaling laws in a group chat</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":1,"postrat":3}' onclick="pick(this)">Reading an obscure philosopher and feeling something</button>
+</div>
+</div>
+
+<div class="question-card" data-q="1">
+<p class="q-number">02</p>
+<p class="q-text">Someone makes a bad life decision. Your first thought is...</p>
+<div class="options">
+<button class="opt-btn" data-scores='{"tpot":1,"gray":3,"eacc":1,"postrat":1}' onclick="pick(this)">They didn't think through the expected value</button>
+<button class="opt-btn" data-scores='{"tpot":3,"gray":1,"eacc":1,"postrat":1}' onclick="pick(this)">I should tweet about this pattern</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":3,"postrat":1}' onclick="pick(this)">Speed of iteration matters more than any single decision</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":1,"postrat":3}' onclick="pick(this)">The mistake itself is interesting — what does it reveal?</button>
+</div>
+</div>
+
+<div class="question-card" data-q="2">
+<p class="q-number">03</p>
+<p class="q-text">Your relationship to AI is best described as...</p>
+<div class="options">
+<button class="opt-btn" data-scores='{"tpot":3,"gray":1,"eacc":1,"postrat":1}' onclick="pick(this)">I use it as a thinking partner and post about it</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":3,"eacc":1,"postrat":1}' onclick="pick(this)">I think carefully about alignment and existential risk</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":3,"postrat":1}' onclick="pick(this)">Accelerate everything, we'll figure it out</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":1,"postrat":3}' onclick="pick(this)">The interesting question is what it reveals about consciousness</button>
+</div>
+</div>
+
+<div class="question-card" data-q="3">
+<p class="q-number">04</p>
+<p class="q-text">Pick a bookshelf vibe:</p>
+<div class="options">
+<button class="opt-btn" data-scores='{"tpot":1,"gray":3,"eacc":2,"postrat":1}' onclick="pick(this)">Taleb, Kahneman, Gwern printouts</button>
+<button class="opt-btn" data-scores='{"tpot":3,"gray":1,"eacc":1,"postrat":2}' onclick="pick(this)">Autofiction, personal essays, curated Substacks</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":3,"postrat":1}' onclick="pick(this)">Thiel, Huang biography, venture capital memoirs</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":1,"postrat":3}' onclick="pick(this)">Dostoevsky, Deleuze, random used bookstore finds</button>
+</div>
+</div>
+
+<div class="question-card" data-q="4">
+<p class="q-number">05</p>
+<p class="q-text">How do you process a hard emotion?</p>
+<div class="options">
+<button class="opt-btn" data-scores='{"tpot":1,"gray":3,"eacc":1,"postrat":1}' onclick="pick(this)">Framework it. What's the decision tree here?</button>
+<button class="opt-btn" data-scores='{"tpot":3,"gray":1,"eacc":1,"postrat":1}' onclick="pick(this)">Write about it publicly. Vulnerability is content.</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":3,"postrat":1}' onclick="pick(this)">Push through it. Build something. Ship.</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":1,"postrat":3}' onclick="pick(this)">Sit with it. Read something adjacent. Let it metabolize.</button>
+</div>
+</div>
+
+<div class="question-card" data-q="5">
+<p class="q-number">06</p>
+<p class="q-text">Your ideal dinner party guest list is...</p>
+<div class="options">
+<button class="opt-btn" data-scores='{"tpot":1,"gray":3,"eacc":1,"postrat":2}' onclick="pick(this)">Rationalists who can steelman any position</button>
+<button class="opt-btn" data-scores='{"tpot":3,"gray":1,"eacc":1,"postrat":2}' onclick="pick(this)">Weird Twitter mutuals you've never met IRL</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":3,"postrat":1}' onclick="pick(this)">Founders and operators building real things</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":1,"postrat":3}' onclick="pick(this)">Artists, philosophers, and one person nobody can categorize</button>
+</div>
+</div>
+
+<div class="question-card" data-q="6">
+<p class="q-number">07</p>
+<p class="q-text">The phrase that resonates most:</p>
+<div class="options">
+<button class="opt-btn" data-scores='{"tpot":1,"gray":3,"eacc":1,"postrat":1}' onclick="pick(this)">"The map is not the territory"</button>
+<button class="opt-btn" data-scores='{"tpot":3,"gray":1,"eacc":1,"postrat":1}' onclick="pick(this)">"The medium is the message"</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":3,"postrat":1}' onclick="pick(this)">"Move fast and break things"</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":1,"postrat":3}' onclick="pick(this)">"The only way out is through"</button>
+</div>
+</div>
+
+<div class="question-card" data-q="7">
+<p class="q-number">08</p>
+<p class="q-text">Your twitter/X bio energy is...</p>
+<div class="options">
+<button class="opt-btn" data-scores='{"tpot":1,"gray":3,"eacc":1,"postrat":1}' onclick="pick(this)">Minimal. Maybe a Greek letter or a rationality reference.</button>
+<button class="opt-btn" data-scores='{"tpot":3,"gray":1,"eacc":1,"postrat":1}' onclick="pick(this)">Longer than your resume and more revealing</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":3,"postrat":1}' onclick="pick(this)">Building [thing]. Previously [thing]. e/acc.</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":1,"postrat":3}' onclick="pick(this)">Something cryptic that only 40 people understand</button>
+</div>
+</div>
+
+<div class="question-card" data-q="8">
+<p class="q-number">09</p>
+<p class="q-text">You learn a new concept. Next step?</p>
+<div class="options">
+<button class="opt-btn" data-scores='{"tpot":1,"gray":3,"eacc":1,"postrat":1}' onclick="pick(this)">Formalize it. Build a model. Test edge cases.</button>
+<button class="opt-btn" data-scores='{"tpot":3,"gray":1,"eacc":1,"postrat":1}' onclick="pick(this)">Apply it to yourself immediately and narrate the process</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":3,"postrat":1}' onclick="pick(this)">Ship something with it before the week is out</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":1,"postrat":3}' onclick="pick(this)">Cross-reference it with three other fields and find the pattern</button>
+</div>
+</div>
+
+<div class="question-card" data-q="9">
+<p class="q-number">10</p>
+<p class="q-text">Your deepest fear is...</p>
+<div class="options">
+<button class="opt-btn" data-scores='{"tpot":1,"gray":3,"eacc":1,"postrat":1}' onclick="pick(this)">Being wrong and not knowing it</button>
+<button class="opt-btn" data-scores='{"tpot":3,"gray":1,"eacc":1,"postrat":1}' onclick="pick(this)">Being unseen despite being interesting</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":3,"postrat":1}' onclick="pick(this)">Being too slow while the world accelerates</button>
+<button class="opt-btn" data-scores='{"tpot":1,"gray":1,"eacc":1,"postrat":3}' onclick="pick(this)">Living an unexamined life</button>
+</div>
+</div>
+
+<button class="submit-btn" id="submit-btn" disabled onclick="showResults()">See your tribal alignment →</button>
+</div>
+
+<div class="results-section" id="results-section">
+<div class="verdict-box" id="verdict"></div>
+<div id="bars"></div>
+<div class="share-row">
+<button class="share-btn" onclick="copyResults()">Copy results</button>
+<button class="share-btn" onclick="shareResults()">Share</button>
+</div>
+<button class="retake-btn" onclick="reset()">↻ Retake quiz</button>
+</div>
+
+<div class="footer">Built on a pink desk with berries &middot; 2026</div>
+</div>
+
+<script>
+const scores={tpot:0,gray:0,eacc:0,postrat:0};
+const answered=new Set();
+const colors={tpot:'#534AB7',gray:'#888780',eacc:'#1D9E75',postrat:'#D85A30'};
+const names={tpot:'tpot',gray:'Gray tribe',eacc:'e/acc',postrat:'Post-rationalist'};
+const descs={
+tpot:'Self-aware, chronically online, treats introspection as content. Your inner life is your brand and your art.',
+gray:'Rationalist core. You want the model, the math, and the mechanism underneath everything before you commit.',
+eacc:'Builder energy. Ship it, scale it, accelerate. Reflection is for people who aren\'t moving fast enough.',
+postrat:'Pattern-seeker across disciplines. You left the rationalist frame but kept the rigor and added soul.'
+};
+let resultPcts={};
+let resultSorted=[];
+
+function pick(btn){
+const card=btn.closest('.question-card');
+const q=parseInt(card.dataset.q);
+const prev=card.querySelector('.opt-btn.selected');
+if(prev){const ps=JSON.parse(prev.dataset.scores);for(let k in ps)scores[k]-=ps[k]}
+card.querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('selected'));
+btn.classList.add('selected');
+const s=JSON.parse(btn.dataset.scores);
+for(let k in s)scores[k]+=s[k];
+answered.add(q);
+document.getElementById('submit-btn').disabled=answered.size<10;
+document.getElementById('progress').style.width=(answered.size*10)+'%';
+}
+
+function showResults(){
+const total=scores.tpot+scores.gray+scores.eacc+scores.postrat;
+resultPcts={};
+for(let k in scores)resultPcts[k]=Math.round((scores[k]/total)*100);
+resultSorted=Object.entries(resultPcts).sort((a,b)=>b[1]-a[1]);
+const top=resultSorted[0][0];
+const second=resultSorted[1][0];
+
+const verdict=document.getElementById('verdict');
+verdict.innerHTML=`<p class="verdict-primary">${names[top]}</p><p class="verdict-secondary">with ${names[second]} tendencies</p><p class="verdict-desc">${descs[top]}</p>`;
+
+const barsDiv=document.getElementById('bars');
+barsDiv.innerHTML='';
+resultSorted.forEach(([k,pct])=>{
+barsDiv.innerHTML+=`
+<div class="bar-group">
+<div class="bar-header"><span class="bar-name">${names[k]}</span><span class="bar-pct">${pct}%</span></div>
+<div class="bar-track"><div class="bar-fill" style="background:${colors[k]}"></div></div>
+<p class="bar-desc">${descs[k]}</p>
+</div>`;
+});
+
+document.getElementById('quiz-section').classList.add('hidden');
+document.getElementById('results-section').style.display='block';
+window.scrollTo({top:0,behavior:'smooth'});
+
+setTimeout(()=>{
+document.querySelectorAll('.bar-fill').forEach((bar,i)=>{
+bar.style.width=resultSorted[i][1]+'%';
+});
+},100);
+}
+
+function copyResults(){
+const top=resultSorted[0];
+const txt=`My internet tribe alignment:\n${resultSorted.map(([k,p])=>`${names[k]}: ${p}%`).join('\n')}\n\nDominant: ${names[top[0]]}`;
+navigator.clipboard.writeText(txt).then(()=>{
+const btn=document.querySelectorAll('.share-btn')[0];
+btn.textContent='Copied!';
+setTimeout(()=>btn.textContent='Copy results',2000);
+});
+}
+
+function shareResults(){
+const top=resultSorted[0];
+const txt=`I'm ${resultSorted[0][1]}% ${names[top[0]]}. Take the internet tribe alignment quiz to find yours.`;
+if(navigator.share){
+navigator.share({title:'Internet Tribe Alignment',text:txt}).catch(()=>{});
+}else{
+navigator.clipboard.writeText(txt).then(()=>{
+const btn=document.querySelectorAll('.share-btn')[1];
+btn.textContent='Copied!';
+setTimeout(()=>btn.textContent='Share',2000);
+});
+}
+}
+
+function reset(){
+for(let k in scores)scores[k]=0;
+answered.clear();
+document.querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('selected'));
+document.getElementById('submit-btn').disabled=true;
+document.getElementById('progress').style.width='0%';
+document.getElementById('results-section').style.display='none';
+document.getElementById('quiz-section').classList.remove('hidden');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
